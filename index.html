@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Jigsaw Bench — A tactile jigsaw puzzle for humans and a reproducible computer-use benchmark for AI agents. Runs entirely in your browser." />
+    <meta property="og:title" content="Jigsaw Bench" />
+    <meta property="og:description" content="Play tactile jigsaw puzzles in your browser or benchmark computer-use AI agents with reproducible seeds, replays, and scoring." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <title>Jigsaw Bench</title>
+    <style>
+      :root {
+        --bg-table: #1c1c1e;
+        --bg-toolbar: #242426;
+        --bg-surface: #2c2c2e;
+        --bg-elevated: #363639;
+        --bg-input: #1c1c1e;
+        --border-subtle: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --text-primary: #f5f5f7;
+        --text-secondary: #98989d;
+        --text-muted: #8e8e93;
+        --accent: #ffb574;
+        --accent-strong: #ffc694;
+        --accent-ink: #1c1c1e;
+        --space-item: 8px;
+        --space-group: 24px;
+        --font-ui:
+          -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        margin: 0;
+        user-select: none;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg-table);
+        color: var(--text-primary);
+        overflow: hidden;
+        font-family: var(--font-ui);
+        font-size: 14px;
+        -webkit-font-smoothing: antialiased;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        touch-action: none;
+      }
+      header {
+        position: fixed;
+        inset: 0 0 auto;
+        height: 36px;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--space-item);
+        padding: 0 12px;
+        -webkit-app-region: drag;
+        transition:
+          transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.2s ease;
+      }
+      dialog {
+        color-scheme: dark;
+        color: var(--text-primary);
+        font: 14px/1.45 var(--font-ui);
+        width: 480px;
+        max-width: calc(100vw - 32px);
+        max-height: calc(100vh - 48px);
+        margin: auto;
+        padding: 0;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 16px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56);
+        -webkit-app-region: no-drag;
+        overflow: auto;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.56);
+      }
+      form {
+        padding: 22px 24px 20px;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.35px;
+        line-height: 1.25;
+        color: var(--text-primary);
+      }
+      .row,
+      footer,
+      .title,
+      .controls,
+      .summary {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .title,
+      .row {
+        justify-content: space-between;
+      }
+      .title {
+        margin-bottom: 14px;
+      }
+      .summary {
+        color: var(--accent);
+        font-size: 12.5px;
+        font-weight: 540;
+        font-variant-numeric: tabular-nums;
+        gap: 7px;
+      }
+      #grid {
+        width: 24px;
+        height: 16px;
+        border-left: 1px solid;
+        border-top: 1px solid;
+        background-image:
+          linear-gradient(to left, currentColor 1px, transparent 1px),
+          linear-gradient(to top, currentColor 1px, transparent 1px);
+      }
+      .tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 3px;
+        margin-bottom: 14px;
+        border-radius: 10px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+      }
+      .tabs button {
+        height: 29px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 12.5px;
+        font-weight: 550;
+        box-shadow: none;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .tabs button:hover {
+        color: var(--text-primary);
+        filter: none;
+      }
+      .tabs button[aria-selected='true'] {
+        background: #383431;
+        color: var(--text-primary);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+      .tab-panel[hidden] {
+        display: none !important;
+      }
+      .section-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin: 14px 0 6px;
+      }
+      .section-label:first-child {
+        margin-top: 2px;
+      }
+      .row {
+        padding: 9px 0;
+        border-bottom: 1px solid var(--border-subtle);
+        min-height: 32px;
+      }
+      .row.compact {
+        padding: 7px 0;
+      }
+      .controls {
+        color: var(--text-secondary);
+        min-width: 0;
+      }
+      #filename {
+        max-width: 170px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 12.5px;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        color: var(--text-primary);
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        height: 30px;
+      }
+      input,
+      select {
+        background: var(--bg-input);
+        padding: 0 8px;
+      }
+      input[type='number'] {
+        text-align: right;
+        width: 68px;
+        user-select: text;
+        font-variant-numeric: tabular-nums;
+      }
+      input[name='seed'] {
+        width: 116px;
+      }
+      input[type='color'] {
+        width: 34px;
+        padding: 2px 3px;
+        cursor: pointer;
+      }
+      select {
+        cursor: pointer;
+        font-size: 12.5px;
+      }
+      input:focus,
+      select:focus,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      button {
+        padding: 0 12px;
+        background: #3d3936;
+        font-size: 12.5px;
+        font-weight: 520;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition:
+          background 0.14s,
+          border-color 0.14s,
+          filter 0.14s;
+      }
+      button:hover:not(:disabled) {
+        background: #494440;
+      }
+      button:active:not(:disabled) {
+        filter: brightness(0.92);
+      }
+      button[type='submit'],
+      button.primary {
+        background: var(--accent);
+        border-color: transparent;
+        color: var(--accent-ink);
+        font-weight: 620;
+      }
+      button[type='submit']:hover:not(:disabled),
+      button.primary:hover:not(:disabled) {
+        background: var(--accent-strong);
+      }
+      .unit {
+        min-width: 16px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      small {
+        display: block;
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+      p {
+        color: var(--text-secondary);
+        font-size: 12.5px;
+        line-height: 1.5;
+        margin-top: 12px;
+      }
+      .preset-pills {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 4px 0 8px;
+      }
+      .preset-pills button {
+        height: 27px;
+        padding: 0 10px;
+        font-size: 12px;
+        border-radius: 999px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-secondary);
+        box-shadow: none;
+      }
+      .preset-pills button:hover {
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+        background: #33302d;
+      }
+      .preset-pills button.active {
+        background: rgba(255, 180, 120, 0.16);
+        border-color: rgba(255, 180, 120, 0.55);
+        color: var(--accent-strong);
+      }
+      .agent-card {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(255, 180, 120, 0.06);
+        border: 1px solid rgba(255, 180, 120, 0.2);
+        margin-bottom: 10px;
+      }
+      .agent-card p {
+        margin: 0 0 10px;
+        font-size: 12px;
+        color: #dfd7ce;
+      }
+      .agent-actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .agent-actions button {
+        height: 27px;
+        padding: 0 10px;
+        font-size: 12px;
+      }
+      .agent-snippet {
+        margin-top: 10px;
+        padding: 9px 11px;
+        border-radius: 9px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+        font: 11.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: #d6cec5;
+        user-select: text;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      #error {
+        color: #ff9f86;
+        margin-top: 10px;
+      }
+      #error:empty {
+        display: none;
+      }
+      footer {
+        justify-content: flex-end;
+        margin-top: 16px;
+      }
+      footer button {
+        min-width: 78px;
+        height: 32px;
+      }
+      #finish {
+        -webkit-app-region: no-drag;
+        height: 26px;
+        padding: 0 11px;
+        color: var(--accent-ink);
+        background: var(--accent);
+        border-color: transparent;
+        border-radius: 8px;
+        font: 600 12px var(--font-ui);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      }
+      #finish:hover {
+        background: var(--accent-strong);
+      }
+      #reference {
+        -webkit-app-region: no-drag;
+        height: 26px;
+        padding: 0 10px;
+        font: 520 12px var(--font-ui);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: var(--text-primary);
+        box-shadow: none;
+      }
+      #reference:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      #fullscreen {
+        -webkit-app-region: no-drag;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 26px;
+        padding: 0;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: var(--text-primary);
+        box-shadow: none;
+      }
+      #fullscreen:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      #fullscreen svg,
+      #exit-fullscreen svg {
+        width: 14px;
+        height: 14px;
+        display: block;
+      }
+      #fullscreen .icon-exit {
+        display: none;
+      }
+      body.immersive #fullscreen .icon-enter {
+        display: none;
+      }
+      body.immersive #fullscreen .icon-exit {
+        display: block;
+      }
+      body.immersive header {
+        transform: translateY(-100%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      body.immersive.immersive-peek header {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      body.focus-mode.focus-hidden header {
+        opacity: 0;
+        pointer-events: none;
+      }
+      body.immersive:not(.immersive-peek) #review-banner {
+        top: 14px;
+      }
+      #exit-fullscreen {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 12px 0 10px;
+        border-radius: 999px;
+        background: var(--bg-toolbar);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: var(--text-primary);
+        font: 500 13px var(--font-ui);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+        opacity: 0.85;
+        transition:
+          opacity 0.18s ease,
+          background 0.15s ease,
+          border-color 0.15s ease;
+      }
+      @supports (backdrop-filter: blur(12px)) {
+        #exit-fullscreen {
+          background: rgba(36, 36, 38, 0.82);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+        }
+      }
+      #exit-fullscreen:hover {
+        opacity: 1;
+        background: rgba(36, 32, 29, 0.94);
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+      body.immersive.immersive-peek #exit-fullscreen,
+      body:has(#playback:not([hidden])) #exit-fullscreen {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #confirm,
+      #results {
+        padding: 22px 24px;
+      }
+      #confirm p {
+        font-size: 13.5px;
+        line-height: 1.5;
+        margin-top: 8px;
+      }
+      #results {
+        font-variant-numeric: tabular-nums;
+        width: 556px;
+      }
+      #results footer {
+        gap: 7px;
+      }
+      #results footer button {
+        min-width: 0;
+        padding: 0 11px;
+      }
+      #results .row {
+        padding: 7px 0;
+        color: var(--text-secondary);
+      }
+      #results strong {
+        color: var(--text-primary);
+        font-weight: 580;
+      }
+      .outcome {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 14px;
+      }
+      #ring {
+        width: 88px;
+        height: 88px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: conic-gradient(var(--accent) var(--score), rgba(255, 255, 255, 0.09) 0);
+        display: grid;
+        place-items: center;
+      }
+      #score {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--bg-surface);
+        font-size: 20px;
+        font-weight: 650;
+        letter-spacing: -0.6px;
+      }
+      #edges {
+        margin: 4px 0 0;
+        font-size: 13.5px;
+        color: #f4d7bc;
+      }
+      #threshold {
+        margin-top: 4px;
+      }
+      #results-details {
+        margin-top: 10px;
+        border-top: 1px solid var(--border-subtle);
+        padding-top: 8px;
+      }
+      #results-details summary {
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 560;
+        color: var(--text-secondary);
+        padding: 4px 0;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #results-details summary::after {
+        content: '▸';
+        font-size: 11px;
+        color: var(--text-muted);
+        transition: transform 0.15s;
+      }
+      #results-details[open] summary::after {
+        transform: rotate(90deg);
+      }
+      #reveal {
+        margin-right: auto;
+        padding: 0 10px;
+        background: transparent;
+        border: 1px solid var(--border-subtle);
+        color: var(--accent-strong);
+        box-shadow: none;
+      }
+      #reveal:hover {
+        background: rgba(255, 180, 120, 0.1);
+      }
+      .options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 10px;
+        margin-top: 12px;
+      }
+      .options label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        color: #e6e0d9;
+        cursor: pointer;
+      }
+      .options input {
+        height: 15px;
+        width: 15px;
+        padding: 0;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #recording {
+        position: fixed;
+        inset: 0;
+        z-index: 3;
+      }
+      #playback {
+        position: fixed;
+        top: 0;
+        left: 90px;
+        right: 14px;
+        z-index: 4;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        height: 36px;
+        color: #eee;
+        font: 12px var(--font-ui);
+        -webkit-app-region: no-drag;
+      }
+      #playback input {
+        flex: 1;
+        min-width: 36px;
+        accent-color: var(--accent);
+      }
+      #playback button,
+      #playback select {
+        height: 25px;
+        font-size: 12px;
+      }
+      #playback output {
+        font-variant-numeric: tabular-nums;
+      }
+      #inspector {
+        position: fixed;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 92vw;
+        background: #211e1cef;
+        color: #f7f2eb;
+        border-radius: 12px;
+        padding: 8px 12px;
+        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+      }
+      #inspector summary {
+        cursor: pointer;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      #frames {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-top: 8px;
+        max-width: 85vw;
+      }
+      #frames:empty {
+        display: none;
+      }
+      #frames button {
+        height: auto;
+        flex: none;
+        padding: 4px;
+        border: 1px solid transparent;
+        background: #393432;
+        color: #eee;
+        border-radius: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+      #frames button[aria-current='true'] {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      #frames img {
+        display: block;
+        width: 100px;
+        height: 58px;
+        object-fit: contain;
+        margin-bottom: 3px;
+      }
+      #resume {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+      #export select {
+        height: 30px;
+        padding: 0 8px;
+      }
+      #export progress {
+        display: block;
+        width: 100%;
+        height: 6px;
+        margin-top: 14px;
+        accent-color: var(--accent);
+      }
+      #export-status {
+        margin-top: 7px;
+        font-variant-numeric: tabular-nums;
+      }
+      #export-error {
+        color: #ff9f86;
+      }
+      #export-error:empty {
+        display: none;
+      }
+      #export-reveal {
+        margin-right: auto;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        color: var(--accent-strong);
+        box-shadow: none;
+      }
+      #hud {
+        position: fixed;
+        bottom: 14px;
+        right: 14px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 0 14px;
+        border-radius: 999px;
+        background: var(--bg-toolbar);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--text-primary);
+        font: 500 13px var(--font-ui);
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      }
+      #zoombar {
+        position: fixed;
+        bottom: 14px;
+        left: 14px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 999px;
+        background: var(--bg-toolbar);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      }
+      #zoombar button {
+        height: 30px;
+        min-width: 32px;
+        padding: 0 8px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        box-shadow: none;
+      }
+      #zoombar button:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--text-primary);
+      }
+      #review-banner {
+        position: fixed;
+        top: 56px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 10px 6px 14px;
+        border-radius: 999px;
+        background: var(--bg-toolbar);
+        border: 1px solid rgba(255, 181, 116, 0.35);
+        color: var(--text-primary);
+        font: 500 13px var(--font-ui);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+      @supports (backdrop-filter: blur(12px)) {
+        #hud,
+        #zoombar,
+        #review-banner {
+          background: rgba(36, 36, 38, 0.84);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      #review-banner .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      #review-banner button {
+        height: 24px;
+        padding: 0 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        box-shadow: none;
+      }
+      button:disabled,
+      select:disabled,
+      input:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas aria-label="Jigsaw puzzle table"></canvas>
+    <header>
+      <button type="button" id="reference" hidden>Reference</button>
+      <button
+        type="button"
+        id="fullscreen"
+        title="Full Screen (F)"
+        aria-label="Full Screen (F)"
+        aria-pressed="false"
+      >
+        <svg class="icon-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" />
+        </svg>
+        <svg class="icon-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5" />
+        </svg>
+      </button>
+      <button type="button" id="finish" hidden>Finish &amp; Score</button>
+    </header>
+    <button
+      type="button"
+      id="exit-fullscreen"
+      hidden
+      title="Exit Full Screen (F)"
+      aria-label="Exit Full Screen"
+    >
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5" />
+      </svg>
+      <span>Exit Full Screen</span>
+    </button>
+    <div id="review-banner" hidden role="status">
+      <span class="dot"></span>
+      <span id="review-banner-label">Review Mode · Board locked</span>
+      <button type="button" id="review-results">Results</button>
+      <button type="button" id="review-retry" class="primary">Play Again</button>
+    </div>
+    <div id="zoombar" hidden aria-label="Zoom controls">
+      <button type="button" id="zoom-out" title="Zoom out (−)">−</button>
+      <button type="button" id="zoom-reset" title="Reset view (0)">100%</button>
+      <button type="button" id="zoom-in" title="Zoom in (=)">+</button>
+    </div>
+    <div id="hud" hidden aria-live="off"></div>
+    <dialog id="settings" aria-labelledby="heading">
+      <form>
+        <div class="title">
+          <h1 id="heading">Settings</h1>
+          <div class="summary"><span id="grid"></span><span id="count" aria-live="polite"></span></div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tab-puzzle" aria-selected="true" data-tab="puzzle">
+            Puzzle
+          </button>
+          <button type="button" role="tab" id="tab-agent" aria-selected="false" data-tab="agent">
+            Agent Settings
+          </button>
+        </div>
+        <div class="tab-panel" id="panel-puzzle" role="tabpanel" aria-labelledby="tab-puzzle">
+          <div class="section-label">Display</div>
+          <div class="row compact">
+            <label for="background">Table color<small>Applies immediately.</small></label>
+            <div class="controls">
+              <input type="color" name="background" id="background" title="Table color" aria-label="Background color" />
+            </div>
+          </div>
+          <div class="options">
+            <label><input name="showTimer" type="checkbox" />Show timer</label>
+            <label><input name="showProgress" type="checkbox" />Show progress</label>
+          </div>
+          <div class="section-label">Gameplay</div>
+          <div class="options">
+            <label><input name="snap" type="checkbox" />Snap matching edges</label>
+            <label><input name="groupMove" type="checkbox" />Move joined groups</label>
+            <label><input name="revisit" type="checkbox" />Allow reference (Space)</label>
+            <label><input name="showHints" type="checkbox" />Show ghost guide</label>
+          </div>
+          <div class="section-label">Next puzzle · Applies to the next puzzle.</div>
+          <div class="row">
+            <span>Image<small>Applies to the next puzzle.</small></span>
+            <div class="controls">
+              <span id="filename"></span><button type="button" id="choose">Choose…</button>
+            </div>
+          </div>
+          <div id="web-image-presets"></div>
+          <div class="row">
+            <span>Grid size<small>Applies to the next puzzle.</small></span>
+            <div class="controls">
+              <label for="rows">Rows</label
+              ><input required type="number" name="rows" id="rows" min="1" max="40" />
+              <label for="columns">Cols</label
+              ><input required type="number" name="columns" id="columns" min="1" max="40" />
+            </div>
+          </div>
+          <div class="preset-pills" id="difficulty-pills" aria-label="Difficulty presets">
+            <button type="button" data-rows="3" data-cols="4">Easy · 12</button>
+            <button type="button" data-rows="4" data-cols="6">Medium · 24</button>
+            <button type="button" data-rows="6" data-cols="10">Hard · 60</button>
+            <button type="button" data-rows="9" data-cols="16">Expert · 144</button>
+          </div>
+          <div class="row">
+            <label for="overlapMode"
+              >Piece layout<small>Applies to the next puzzle.</small></label
+            >
+            <div class="controls">
+              <select name="overlapMode" id="overlapMode" aria-label="Piece layout">
+                <option value="none">Perimeter · light overlap</option>
+                <option value="apart">Keep apart · no overlap</option>
+                <option value="partial">Partial piles</option>
+                <option value="heavy">Heavy piles</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <label for="preview">Image preview<small>Applies to the next puzzle. Seconds before scatter (0 = off).</small></label>
+            <div class="controls">
+              <input
+                required
+                type="number"
+                name="preview"
+                id="preview"
+                min="0"
+                max="120"
+                step="any"
+              /><span class="unit">s</span>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="panel-agent" role="tabpanel" aria-labelledby="tab-agent" hidden>
+          <div class="agent-card">
+            <p>
+              <strong>Computer-Use Benchmark Mode</strong> — disables snapping, reference, and HUD aids
+              for reproducible AI agent evaluation. Runs locally in the browser with deterministic seeds,
+              action logs, and replay export.
+            </p>
+            <div class="agent-actions" id="agent-quick-actions">
+              <button type="button" id="apply-benchmark-preset">Benchmark Defaults</button>
+            </div>
+            <div class="agent-snippet" id="agent-url-hint" title="Deterministic URL parameters for browser agents">
+              ?mode=agent&amp;preset=balloon&amp;rows=6&amp;cols=10&amp;seed=42&amp;preview=0
+            </div>
+          </div>
+          <div class="row compact">
+            <label for="seed">Shuffle seed<small>Applies to the next puzzle.</small></label>
+            <div class="controls">
+              <input required type="number" name="seed" id="seed" min="0" max="4294967295" />
+              <button type="button" id="random">Randomize</button>
+            </div>
+          </div>
+          <div class="row compact">
+            <label for="boardMode">Assembly target<small>Applies to the next puzzle.</small></label>
+            <div class="controls">
+              <select name="boardMode" id="boardMode" aria-label="Board mode">
+                <option value="free">Free assembly</option>
+                <option value="fixed">Fixed target frame</option>
+              </select>
+            </div>
+          </div>
+          <div class="row compact">
+            <label for="tolerance"
+              >Scoring tolerance<small>Allowed edge error (% of piece size).</small></label
+            >
+            <div class="controls">
+              <input
+                required
+                type="number"
+                name="tolerance"
+                id="tolerance"
+                min="1"
+                max="50"
+                step="any"
+              /><span class="unit">%</span>
+            </div>
+          </div>
+          <div class="row compact">
+            <label for="angleTolerance"
+              >Angle tolerance<small>Allowed orientation error (0° = exact upright).</small></label
+            >
+            <div class="controls">
+              <input
+                required
+                type="number"
+                name="angleTolerance"
+                id="angleTolerance"
+                min="0"
+                max="45"
+                step="any"
+              /><span class="unit">°</span>
+            </div>
+          </div>
+          <div class="row compact">
+            <label for="rotateTrigger"
+              >Manual rotation<small id="rotate-hint">Active when upright pickup is off.</small></label
+            >
+            <div class="controls">
+              <select name="rotateTrigger" id="rotateTrigger">
+                <option value="right_click">Right-click</option>
+                <option value="left_click">Left-click</option>
+              </select>
+              <select name="rotationStep" id="rotationStep" aria-label="Rotation step">
+                <option value="90">90°</option>
+                <option value="45">45°</option>
+                <option value="60">60°</option>
+                <option value="30">30°</option>
+                <option value="15">15°</option>
+                <option value="180">180°</option>
+              </select>
+            </div>
+          </div>
+          <div class="options">
+            <label><input name="rotation" type="checkbox" />Rotate on shuffle</label>
+            <label><input name="orient" type="checkbox" />Upright on pickup</label>
+            <label><input name="zoom" type="checkbox" />Zoom and pan</label>
+            <label><input name="allowSplit" type="checkbox" />Alt-click to split</label>
+          </div>
+        </div>
+        <p id="settings-note">Saving updates config.json and starts a new puzzle.</p>
+        <p id="error" role="alert"></p>
+        <footer>
+          <button type="button" id="cancel">Cancel</button
+          ><button type="submit">Save &amp; Start</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <h1 id="confirm-title">Finish this puzzle?</h1>
+      <p>
+        Your score will reflect the current positions. You can review the board afterward, but you won’t
+        be able to move the pieces.
+      </p>
+      <footer>
+        <button id="continue" autofocus>Keep Playing</button
+        ><button type="submit" id="submit">Finish &amp; Score</button>
+      </footer>
+    </dialog>
+    <dialog id="results" aria-labelledby="status">
+      <div class="outcome">
+        <div id="ring"><div id="score"></div></div>
+        <div>
+          <h1 id="status"></h1>
+          <p id="edges"></p>
+        </div>
+      </div>
+      <div class="row">Pieces connected<strong id="largest"></strong></div>
+      <div class="row">Elapsed time<strong id="elapsed"></strong></div>
+      <details id="results-details">
+        <summary>Benchmark &amp; Agent Metrics</summary>
+        <div class="row">Mouse actions<strong id="actions"></strong></div>
+        <div class="row" title="Lower is better: root-mean-square position error across all pieces">
+          Placement RMSE<strong id="placement"></strong>
+        </div>
+        <div class="row" title="Higher is better: matched edges per mouse action">
+          Matched edges per action<strong id="efficiency"></strong>
+        </div>
+        <small id="threshold"></small>
+      </details>
+      <footer>
+        <button id="reveal">Show in Finder</button><button id="export-results">Export Video…</button
+        ><button id="review" autofocus>Review Board</button
+        ><button type="submit" id="retry">Try Again</button>
+      </footer>
+    </dialog>
+    <dialog id="export" aria-labelledby="export-title">
+      <form>
+        <div class="title">
+          <h1 id="export-title">Export Video</h1>
+          <div class="summary"><span id="export-summary" aria-live="polite"></span></div>
+        </div>
+        <div class="row">
+          <label for="export-speed">Playback speed</label>
+          <div class="controls">
+            <select id="export-speed" name="speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+              <option value="8">8×</option>
+              <option value="16">16×</option>
+              <option value="32">32×</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <label for="export-fps">Frame rate</label>
+          <div class="controls">
+            <select id="export-fps" name="fps">
+              <option value="30" selected>30 fps</option>
+              <option value="60">60 fps</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <label for="export-resolution">Resolution</label>
+          <div class="controls">
+            <select id="export-resolution" name="resolution">
+              <option value="1080p" selected>1080p</option>
+              <option value="720p">720p</option>
+              <option value="board">Board native</option>
+            </select>
+          </div>
+        </div>
+        <div class="options">
+          <label><input id="export-cursor" type="checkbox" checked />Show cursor</label>
+          <label><input id="export-score" type="checkbox" checked />Show final score</label>
+          <label id="export-preview-label"
+            ><input id="export-preview" type="checkbox" checked />Include preview</label
+          >
+        </div>
+        <div id="export-progress" hidden>
+          <progress id="export-bar" max="100" value="0"></progress>
+          <small id="export-status" aria-live="polite"></small>
+        </div>
+        <p id="export-error" role="alert"></p>
+        <footer>
+          <button type="button" id="export-reveal" hidden>Show in Finder</button>
+          <button type="button" id="export-cancel">Cancel</button>
+          <button type="submit" id="export-start">Export MP4…</button>
+        </footer>
+      </form>
+    </dialog>
+    <canvas id="recording" hidden aria-label="Recorded puzzle"></canvas>
+    <nav id="playback" hidden>
+      <button id="play">Play</button><input type="range" min="0" value="0" aria-label="Event" />
+      <output></output
+      ><select aria-label="Replay speed">
+        <option value=".5">0.5×</option>
+        <option selected value="1">1×</option>
+        <option value="4">4×</option>
+        <option value="16">16×</option>
+      </select>
+      <button id="export-video">Export Video…</button><button id="resume">Resume Here</button
+      ><button id="leave">Close</button>
+      <details id="inspector" open>
+        <summary></summary>
+        <div id="frames"></div>
+      </details>
+    </nav>
+    <script src="web.js"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+ <linearGradient id="back" x2=".6" y2="1">
+  <stop stop-color="#494543"/><stop offset="1" stop-color="#211c1c"/>
+ </linearGradient>
+ <linearGradient id="tile" x2=".2" y2="1">
+  <stop stop-color="#ffdd82"/><stop offset=".55" stop-color="#ffa14b"/><stop offset="1" stop-color="#ee5c34"/>
+ </linearGradient>
+ <path id="cut" d="M278 350Q278 309 319 309H443C462 309 467 293 455 278C399 204 459 151 520 151C581 151 634 208 585 275Q561 309 601 309H712Q756 309 756 353V477Q756 499 734 487C638 423 599 486 599 547C599 618 663 656 733 609Q756 596 756 621V742Q756 785 714 785H318Q278 785 278 743V614Q278 586 307 606C383 651 432 604 432 544C432 477 383 435 305 481Q278 500 278 471Z"/>
+</defs>
+<rect x="100" y="115" width="824" height="824" rx="187" fill="#150f0b" opacity=".15"/>
+<rect x="100" y="100" width="824" height="824" rx="187" fill="url(#back)" stroke="#50494a" stroke-width="5"/>
+<g transform="rotate(13 512 512)">
+ <use href="#cut" y="34" fill="#120e0a" opacity=".65"/>
+ <use href="#cut" y="19" fill="#a9371e"/>
+ <use href="#cut" fill="url(#tile)" stroke="#ffd289" stroke-width="5"/>
+</g>
+</svg>
