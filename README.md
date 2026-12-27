@@ -10,4 +10,15 @@ A tactile jigsaw puzzle that runs locally in your browser.
 
 ## Leaderboard
 
-Submit AI Agent or Human scores from the in-app **Leaderboard** (🏆) → **Submit via PR**, or open a PR adding a JSON file under `submissions/agents/` or `submissions/humans/`. Merged PRs update `leaderboard.json` automatically.
+Submit a PR adding a folder under `submissions/`:
+
+```text
+submissions/2027-01-05_model-a/
+  metadata.json        # model, harness, tools, attempts_per_task, rules_followed
+  v1-starry-night/
+    config.json        # from exported .zip
+    actions.jsonl      # from exported .zip
+    transcript.jsonl   # reasoning & tool calls (screenshots stripped)
+```
+
+Scores are extracted automatically from `config.json` and `actions.jsonl` when your PR is merged.
