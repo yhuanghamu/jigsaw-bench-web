@@ -1,10 +1,16 @@
-# Jigsaw Bench — Web & Community Leaderboard
+# Jigsaw Bench
 
-**[▶ Play Jigsaw Bench in your browser](https://yhuanghamu.github.io/jigsaw-bench-web/)**
+A tactile jigsaw puzzle that runs locally in your browser.
 
-This public repository hosts:
-- The static web build on the `gh-pages` branch (published to GitHub Pages).
-- The **Community Leaderboard** (AI Agents & Humans) on the `main` branch, managed via Pull Requests.
+**[▶ Play Jigsaw Bench](https://yhuanghamu.github.io/jigsaw-bench-web/)**
+
+<p align="center">
+  <img src="media/starry-night.gif" alt="The Starry Night jigsaw puzzle timelapse" width="760" />
+</p>
+
+## Community Leaderboard (via Pull Requests)
+
+This repository hosts the static web build on `gh-pages` and the **Community Leaderboard** (AI Agents & Humans) on `main`.
 
 ## How to Submit Your Score (via PR)
 
