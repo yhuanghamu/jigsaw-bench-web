@@ -1,0 +1,53 @@
+name: Leaderboard
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'submissions/**'
+      - 'scripts/build-leaderboard.mjs'
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate submissions with trusted validator from main
+        run: |
+          git fetch origin main --depth=1
+          git show origin/main:scripts/build-leaderboard.mjs > /tmp/validate-leaderboard.mjs
+          node /tmp/validate-leaderboard.mjs --check --dir .
+
+  rebuild:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build leaderboard.json
+        run: node scripts/build-leaderboard.mjs --write --dir .
+      - name: Commit updated leaderboard.json
+        run: |
+          if git diff --quiet leaderboard.json; then
+            echo "leaderboard.json is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add leaderboard.json
+          git commit -m "chore(leaderboard): rebuild leaderboard.json"
+          git push origin HEAD:main
