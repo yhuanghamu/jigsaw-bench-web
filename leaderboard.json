@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-28T07:52:52.997Z",
+  "updated_at": "2026-12-28T08:45:06.710Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
@@ -90,6 +90,77 @@
           "actions": 13,
           "placement_rmse_cells": 0,
           "actions_sha256": "06c4340c4b57b933c20098cf1cb77a8367b951b5f079f06fd75c3797fb74b33c"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28_claude-opus-5-6-82c484d2",
+      "path": "submissions/2026-12-28_claude-opus-5-6-82c484d2",
+      "date": "2026-12-28",
+      "category": "agent",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "thinking_effort": "xhigh",
+      "rules_followed": true,
+      "tasks_count": 3,
+      "tasks_solved": 3,
+      "avg_score": 100,
+      "total_elapsed_seconds": 2630.8,
+      "total_actions": 655,
+      "tasks": [
+        {
+          "task": "v1-hay-wain",
+          "preset": "hay-wain",
+          "rows": 10,
+          "columns": 14,
+          "pieces": 140,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 256,
+          "total_edges": 256,
+          "elapsed_seconds": 896.07,
+          "actions": 224,
+          "placement_rmse_cells": 0.007,
+          "actions_sha256": "bdc9e8df4a5e8d28df6c9be68cd0fc1dbac02357f7649f5a31c0b9cbb2594c22"
+        },
+        {
+          "task": "v1-moulin-de-la-galette",
+          "preset": "moulin-de-la-galette",
+          "rows": 10,
+          "columns": 14,
+          "pieces": 140,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 256,
+          "total_edges": 256,
+          "elapsed_seconds": 916.27,
+          "actions": 185,
+          "placement_rmse_cells": 0.01,
+          "actions_sha256": "8e6689aef9ae110ca375167236c14b6b81b1e03d28cc8507f6628150554cdb75"
+        },
+        {
+          "task": "v1-pearl-earring",
+          "preset": "pearl-earring",
+          "rows": 13,
+          "columns": 11,
+          "pieces": 143,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 262,
+          "total_edges": 262,
+          "elapsed_seconds": 818.46,
+          "actions": 246,
+          "placement_rmse_cells": 0,
+          "actions_sha256": "d3208c38039caa060e8e9800edb115face8bdb9667bb0d234cc12cb7790b9787"
         }
       ]
     },
