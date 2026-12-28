@@ -1,0 +1,52 @@
+{
+  "image": "image.jpg",
+  "puzzle": {
+    "rows": 4,
+    "columns": 6,
+    "seed": 42
+  },
+  "reference": {
+    "preview_seconds": 3
+  },
+  "interaction": {
+    "zoom_pan": false,
+    "auto_orient": true,
+    "snap_enabled": true,
+    "snap_threshold_ratio": 0.075,
+    "group_movement": true,
+    "allow_split": false,
+    "rotate_trigger": "left_click",
+    "rotation_step_deg": 90
+  },
+  "shuffle": {
+    "random_rotation": true,
+    "allow_overlap": false,
+    "overlap_mode": "none",
+    "separate": false,
+    "initial_angles_deg": null
+  },
+  "display": {
+    "background": "#19191b",
+    "show_timer": true,
+    "show_progress": true,
+    "show_hints": false
+  },
+  "scoring": {
+    "position_tolerance_ratio": 0.15,
+    "angle_tolerance_deg": 0
+  },
+  "preset": "starry-night",
+  "fullscreen": false,
+  "image_size": [
+    1280,
+    1014
+  ],
+  "image_sha256": "6f3d9fddc4361f8afb27806dc50b4e861a2291bb4fad78e10619c3d09c640b2b",
+  "version": "0.5.0",
+  "scale": 2,
+  "canvas": [
+    1102,
+    848
+  ],
+  "started_at": "2026-12-28T02:55:39.236Z"
+}
