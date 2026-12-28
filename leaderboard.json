@@ -1,9 +1,43 @@
 {
   "version": 2,
-  "updated_at": "2026-12-27T09:42:18.206Z",
+  "updated_at": "2026-12-28T02:01:57.588Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
+    {
+      "id": "2026-12-28_yhuanghamu",
+      "path": "submissions/2026-12-28_yhuanghamu",
+      "date": "2026-12-28",
+      "category": "human",
+      "model": "yhuanghamu",
+      "harness": "human",
+      "rules_followed": true,
+      "tasks_count": 1,
+      "tasks_solved": 1,
+      "avg_score": 100,
+      "total_elapsed_seconds": 27.54,
+      "total_actions": 15,
+      "tasks": [
+        {
+          "task": "v1-great-wave",
+          "preset": "great-wave",
+          "rows": 3,
+          "columns": 4,
+          "pieces": 12,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 17,
+          "total_edges": 17,
+          "elapsed_seconds": 27.54,
+          "actions": 15,
+          "placement_rmse_cells": 0.028,
+          "actions_sha256": "6ff820a2ed55f3227608b702b9fa03fd54bf15aaea0789dc25a45bb631906e39"
+        }
+      ]
+    },
     {
       "id": "2026-12-27_yhuanghamu",
       "path": "submissions/2026-12-27_yhuanghamu",
