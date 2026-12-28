@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-28T06:19:59.752Z",
+  "updated_at": "2026-12-28T07:13:02.420Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
@@ -319,6 +319,41 @@
           "actions": 267,
           "placement_rmse_cells": 0,
           "actions_sha256": "a80ed97a7b941f963b82ec3fd98f3319caacb70851211c167a60b60fb0279032"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28_claude-opus-5-6-0441fd9d",
+      "path": "submissions/2026-12-28_claude-opus-5-6-0441fd9d",
+      "date": "2026-12-28",
+      "category": "agent",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "thinking_effort": "xhigh",
+      "rules_followed": true,
+      "tasks_count": 1,
+      "tasks_solved": 1,
+      "avg_score": 100,
+      "total_elapsed_seconds": 2356.34,
+      "total_actions": 379,
+      "tasks": [
+        {
+          "task": "v1-sunflowers",
+          "preset": "sunflowers",
+          "rows": 13,
+          "columns": 11,
+          "pieces": 143,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 262,
+          "total_edges": 262,
+          "elapsed_seconds": 2356.34,
+          "actions": 379,
+          "placement_rmse_cells": 0.007,
+          "actions_sha256": "80d0a93156347bffa2259404978cefb2f3e0af6aa53efad57618556b6fd8fddd"
         }
       ]
     },
