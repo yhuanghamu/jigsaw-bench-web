@@ -17,15 +17,13 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Validate submissions with trusted validator from main
         run: |
-          git fetch origin main --depth=1
-          git show origin/main:scripts/build-leaderboard.mjs > /tmp/validate-leaderboard.mjs
+          git fetch --no-tags --depth=1 origin main
+          git show FETCH_HEAD:scripts/build-leaderboard.mjs > /tmp/validate-leaderboard.mjs
           node /tmp/validate-leaderboard.mjs --check --dir .
 
   rebuild:
