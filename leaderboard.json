@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-28T03:53:22.589Z",
+  "updated_at": "2026-12-28T03:59:46.222Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
@@ -354,6 +354,40 @@
           "actions": 21,
           "placement_rmse_cells": 0,
           "actions_sha256": "597e52c6f76ff471f5447a715c5445c090760d2220fc1faaa25b6bb4debae45f"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28_williamh-ef284039",
+      "path": "submissions/2026-12-28_williamh-ef284039",
+      "date": "2026-12-28",
+      "category": "human",
+      "model": "williamH",
+      "harness": "human",
+      "rules_followed": true,
+      "tasks_count": 1,
+      "tasks_solved": 1,
+      "avg_score": 100,
+      "total_elapsed_seconds": 96.08,
+      "total_actions": 34,
+      "tasks": [
+        {
+          "task": "v1-starry-night",
+          "preset": "starry-night",
+          "rows": 3,
+          "columns": 4,
+          "pieces": 12,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 17,
+          "total_edges": 17,
+          "elapsed_seconds": 96.08,
+          "actions": 34,
+          "placement_rmse_cells": 0.081,
+          "actions_sha256": "58cf5959e697bf38ee1c78e951d74b531f3be135b7cefd10cba7e9bfdaa13318"
         }
       ]
     }
