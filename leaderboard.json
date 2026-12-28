@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-28T07:13:02.420Z",
+  "updated_at": "2026-12-28T07:52:52.997Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
@@ -249,6 +249,59 @@
           "actions": 290,
           "placement_rmse_cells": 0,
           "actions_sha256": "2dfc6ee97fb328a6a73062b46bf9e8881154a91c830322db6f84fa8acaf9a0b4"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28_claude-opus-5-6-514ab3c2",
+      "path": "submissions/2026-12-28_claude-opus-5-6-514ab3c2",
+      "date": "2026-12-28",
+      "category": "agent",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "thinking_effort": "xhigh",
+      "rules_followed": true,
+      "tasks_count": 2,
+      "tasks_solved": 2,
+      "avg_score": 100,
+      "total_elapsed_seconds": 1754.76,
+      "total_actions": 430,
+      "tasks": [
+        {
+          "task": "v1-african-safari",
+          "preset": "african-safari",
+          "rows": 9,
+          "columns": 16,
+          "pieces": 144,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 263,
+          "total_edges": 263,
+          "elapsed_seconds": 864.47,
+          "actions": 170,
+          "placement_rmse_cells": 0,
+          "actions_sha256": "d6185cd2f5a8b4fbfc2b955cde395b4037edafde247f482c3be4cd8fb6957d6a"
+        },
+        {
+          "task": "v1-mediterranean-harbor-market",
+          "preset": "mediterranean-harbor-market",
+          "rows": 10,
+          "columns": 14,
+          "pieces": 140,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 256,
+          "total_edges": 256,
+          "elapsed_seconds": 890.29,
+          "actions": 260,
+          "placement_rmse_cells": 0,
+          "actions_sha256": "a43628848f9083c4cb2d2aec038bb8e9f60cc8d89e931e4f8563ef951f21d52b"
         }
       ]
     },
