@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-28T04:37:54.914Z",
+  "updated_at": "2026-12-28T05:07:24.669Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
@@ -90,6 +90,59 @@
           "actions": 13,
           "placement_rmse_cells": 0,
           "actions_sha256": "06c4340c4b57b933c20098cf1cb77a8367b951b5f079f06fd75c3797fb74b33c"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28_gpt-6-3-astra-4d09591d",
+      "path": "submissions/2026-12-28_gpt-6-3-astra-4d09591d",
+      "date": "2026-12-28",
+      "category": "agent",
+      "model": "gpt-6.3-astra",
+      "harness": "chatgpt-browser",
+      "thinking_effort": "xhigh",
+      "rules_followed": true,
+      "tasks_count": 2,
+      "tasks_solved": 2,
+      "avg_score": 100,
+      "total_elapsed_seconds": 281.67,
+      "total_actions": 98,
+      "tasks": [
+        {
+          "task": "v1-sunflowers",
+          "preset": "sunflowers",
+          "rows": 6,
+          "columns": 4,
+          "pieces": 24,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 38,
+          "total_edges": 38,
+          "elapsed_seconds": 62.9,
+          "actions": 24,
+          "placement_rmse_cells": 0,
+          "actions_sha256": "0de7b2a0f1ea73f540622ac83d6fef5bf9aa14b2407d16b3c14ef43dc34ca7ed"
+        },
+        {
+          "task": "v1-sunflowers-2",
+          "preset": "sunflowers",
+          "rows": 9,
+          "columns": 7,
+          "pieces": 63,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 110,
+          "total_edges": 110,
+          "elapsed_seconds": 218.77,
+          "actions": 74,
+          "placement_rmse_cells": 0,
+          "actions_sha256": "1a95c1e3e491f0d8eec36d4e72320f5a06e60369e17e4d9fcc949bae48f2520f"
         }
       ]
     },
