@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-28T05:07:24.669Z",
+  "updated_at": "2026-12-28T06:19:59.752Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
@@ -196,6 +196,59 @@
           "actions": 24,
           "placement_rmse_cells": 0,
           "actions_sha256": "c753a767f5a9e1777c6af57408ed935212ac13433db3a7491d7619bc12715971"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28_gpt-6-3-astra-e80ea733",
+      "path": "submissions/2026-12-28_gpt-6-3-astra-e80ea733",
+      "date": "2026-12-28",
+      "category": "agent",
+      "model": "gpt-6.3-astra",
+      "harness": "chatgpt-browser",
+      "thinking_effort": "xhigh",
+      "rules_followed": true,
+      "tasks_count": 2,
+      "tasks_solved": 2,
+      "avg_score": 100,
+      "total_elapsed_seconds": 1107.11,
+      "total_actions": 302,
+      "tasks": [
+        {
+          "task": "v1-sunflowers",
+          "preset": "sunflowers",
+          "rows": 4,
+          "columns": 3,
+          "pieces": 12,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 17,
+          "total_edges": 17,
+          "elapsed_seconds": 33.91,
+          "actions": 12,
+          "placement_rmse_cells": 0,
+          "actions_sha256": "b045dcbda766dcbc74ed9fd834dc4f478ffa7ef9442bddf766201c094a7c8c73"
+        },
+        {
+          "task": "v1-sunflowers-2",
+          "preset": "sunflowers",
+          "rows": 13,
+          "columns": 11,
+          "pieces": 143,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 262,
+          "total_edges": 262,
+          "elapsed_seconds": 1073.2,
+          "actions": 290,
+          "placement_rmse_cells": 0,
+          "actions_sha256": "2dfc6ee97fb328a6a73062b46bf9e8881154a91c830322db6f84fa8acaf9a0b4"
         }
       ]
     },
