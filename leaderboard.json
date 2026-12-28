@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-28T02:03:18.432Z",
+  "updated_at": "2026-12-28T02:35:37.164Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
@@ -12,11 +12,11 @@
       "model": "yhuanghamu",
       "harness": "human",
       "rules_followed": true,
-      "tasks_count": 9,
-      "tasks_solved": 9,
+      "tasks_count": 10,
+      "tasks_solved": 10,
       "avg_score": 100,
-      "total_elapsed_seconds": 244.54,
-      "total_actions": 135,
+      "total_elapsed_seconds": 339.13,
+      "total_actions": 182,
       "tasks": [
         {
           "task": "v1-fighting-temeraire",
@@ -143,6 +143,24 @@
           "actions": 15,
           "placement_rmse_cells": 0,
           "actions_sha256": "fbbad6528c9535b72bdd0ddb9511d40af17fe2bb01c6e86f3cf98c220fe8d0e7"
+        },
+        {
+          "task": "v1-starry-night",
+          "preset": "starry-night",
+          "rows": 4,
+          "columns": 6,
+          "pieces": 24,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 38,
+          "total_edges": 38,
+          "elapsed_seconds": 94.59,
+          "actions": 47,
+          "placement_rmse_cells": 0,
+          "actions_sha256": "27f26fc16d336e6c236616ec7c7b150cb1561450f0c98c7e06097d5f4817690d"
         },
         {
           "task": "v1-sunflowers",
