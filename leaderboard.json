@@ -1,9 +1,62 @@
 {
   "version": 2,
-  "updated_at": "2026-12-28T02:55:25.155Z",
+  "updated_at": "2026-12-28T03:17:48.479Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
+    {
+      "id": "2026-12-28_claude-opus-5-6-c5812cfb",
+      "path": "submissions/2026-12-28_claude-opus-5-6-c5812cfb",
+      "date": "2026-12-28",
+      "category": "agent",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "thinking_effort": "extra",
+      "rules_followed": true,
+      "tasks_count": 2,
+      "tasks_solved": 2,
+      "avg_score": 100,
+      "total_elapsed_seconds": 523.37,
+      "total_actions": 101,
+      "tasks": [
+        {
+          "task": "v1-starry-night",
+          "preset": "starry-night",
+          "rows": 7,
+          "columns": 9,
+          "pieces": 63,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 110,
+          "total_edges": 110,
+          "elapsed_seconds": 458.81,
+          "actions": 77,
+          "placement_rmse_cells": 0.017,
+          "actions_sha256": "4f276ad88825adc44927a78b1b505f4131a24b6d5d213a85f74cbdaf3a841c3e"
+        },
+        {
+          "task": "v1-starry-night-2",
+          "preset": "starry-night",
+          "rows": 4,
+          "columns": 6,
+          "pieces": 24,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 38,
+          "total_edges": 38,
+          "elapsed_seconds": 64.56,
+          "actions": 24,
+          "placement_rmse_cells": 0,
+          "actions_sha256": "c753a767f5a9e1777c6af57408ed935212ac13433db3a7491d7619bc12715971"
+        }
+      ]
+    },
     {
       "id": "2026-12-28_claude-opus-5-6",
       "path": "submissions/2026-12-28_claude-opus-5-6",
