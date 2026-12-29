@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-29T06:18:01.839Z",
+  "updated_at": "2026-12-29T07:22:35.290Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
@@ -513,6 +513,41 @@
           "actions": 379,
           "placement_rmse_cells": 0.007,
           "actions_sha256": "80d0a93156347bffa2259404978cefb2f3e0af6aa53efad57618556b6fd8fddd"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29_gpt-6-3-astra-de0e90fa",
+      "path": "submissions/2026-12-29_gpt-6-3-astra-de0e90fa",
+      "date": "2026-12-29",
+      "category": "agent",
+      "model": "gpt-6.3-astra",
+      "harness": "chatgpt-browser",
+      "thinking_effort": "xhigh",
+      "rules_followed": true,
+      "tasks_count": 1,
+      "tasks_solved": 0,
+      "avg_score": 8.77,
+      "total_elapsed_seconds": 3679.42,
+      "total_actions": 960,
+      "tasks": [
+        {
+          "task": "v1-starry-night",
+          "preset": "starry-night",
+          "rows": 15,
+          "columns": 19,
+          "pieces": 285,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 8.77,
+          "success": false,
+          "matched_edges": 47,
+          "total_edges": 536,
+          "elapsed_seconds": 3679.42,
+          "actions": 960,
+          "placement_rmse_cells": 9.766,
+          "actions_sha256": "c0c806bb0ffe3eda16bc6094c32357787b976ffc7facb1915db61243b5cec1ab"
         }
       ]
     },
