@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-29T09:04:43.986Z",
+  "updated_at": "2026-12-29T09:27:23.478Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
@@ -408,6 +408,41 @@
           "actions": 12,
           "placement_rmse_cells": 0.021,
           "actions_sha256": "04447448103ecf0ef178a238259094bac4f52be598ad044a398a51a36b146160"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29_gpt-6-3-astra-a31b5156",
+      "path": "submissions/2026-12-29_gpt-6-3-astra-a31b5156",
+      "date": "2026-12-29",
+      "category": "agent",
+      "model": "gpt-6.3-astra",
+      "harness": "chatgpt-browser",
+      "thinking_effort": "xhigh",
+      "rules_followed": true,
+      "tasks_count": 1,
+      "tasks_solved": 1,
+      "avg_score": 100,
+      "total_elapsed_seconds": 970.44,
+      "total_actions": 270,
+      "tasks": [
+        {
+          "task": "v1-mediterranean-harbor-market",
+          "preset": "mediterranean-harbor-market",
+          "rows": 10,
+          "columns": 14,
+          "pieces": 140,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 256,
+          "total_edges": 256,
+          "elapsed_seconds": 970.44,
+          "actions": 270,
+          "placement_rmse_cells": 0,
+          "actions_sha256": "86c1b7eba217008aa9fe15fe708b4acbaa319f545df1082543da40e62e5746c5"
         }
       ]
     },
