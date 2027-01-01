@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2027-01-01T04:35:17.966Z",
+  "updated_at": "2027-01-01T07:57:22.371Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
@@ -583,6 +583,41 @@
           "actions": 379,
           "placement_rmse_cells": 0.007,
           "actions_sha256": "80d0a93156347bffa2259404978cefb2f3e0af6aa53efad57618556b6fd8fddd"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01_claude-opus-5-6-72a8a982",
+      "path": "submissions/2027-01-01_claude-opus-5-6-72a8a982",
+      "date": "2027-01-01",
+      "category": "agent",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "thinking_effort": "xhigh",
+      "rules_followed": true,
+      "tasks_count": 1,
+      "tasks_solved": 1,
+      "avg_score": 100,
+      "total_elapsed_seconds": 4366.36,
+      "total_actions": 802,
+      "tasks": [
+        {
+          "task": "v1-starry-night",
+          "preset": "starry-night",
+          "rows": 11,
+          "columns": 13,
+          "pieces": 143,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": false,
+          "score": 100,
+          "success": true,
+          "matched_edges": 262,
+          "total_edges": 262,
+          "elapsed_seconds": 4366.36,
+          "actions": 802,
+          "placement_rmse_cells": 0,
+          "actions_sha256": "78bdfc4b33eba82dc1d7b9bd7ebaf7ba1de144e4049a78da9297bda1628f09fd"
         }
       ]
     },
