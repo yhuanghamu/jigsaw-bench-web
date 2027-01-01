@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-29T09:27:23.478Z",
+  "updated_at": "2027-01-01T04:35:17.966Z",
   "repo": "yhuanghamu/jigsaw-bench-web",
   "branch": "main",
   "entries": [
@@ -513,6 +513,41 @@
           "actions": 267,
           "placement_rmse_cells": 0,
           "actions_sha256": "a80ed97a7b941f963b82ec3fd98f3319caacb70851211c167a60b60fb0279032"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29_gpt-6-3-astra-cb5d02b6",
+      "path": "submissions/2026-12-29_gpt-6-3-astra-cb5d02b6",
+      "date": "2026-12-29",
+      "category": "agent",
+      "model": "gpt-6.3-astra",
+      "harness": "chatgpt-browser",
+      "thinking_effort": "xhigh",
+      "rules_followed": true,
+      "tasks_count": 1,
+      "tasks_solved": 1,
+      "avg_score": 100,
+      "total_elapsed_seconds": 1782.75,
+      "total_actions": 401,
+      "tasks": [
+        {
+          "task": "v1-mona-lisa",
+          "preset": "mona-lisa",
+          "rows": 15,
+          "columns": 10,
+          "pieces": 150,
+          "seed": 42,
+          "snap_enabled": true,
+          "auto_orient": true,
+          "score": 100,
+          "success": true,
+          "matched_edges": 275,
+          "total_edges": 275,
+          "elapsed_seconds": 1782.75,
+          "actions": 401,
+          "placement_rmse_cells": 0,
+          "actions_sha256": "11f09d5f8ead35623626528fe7633df708a694a5ee2b99a5a77fe465fc1ef54c"
         }
       ]
     },
