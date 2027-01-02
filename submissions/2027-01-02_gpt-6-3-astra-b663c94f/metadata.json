@@ -1,0 +1,6 @@
+{
+  "model": "gpt-6.3-astra",
+  "harness": "chatgpt-browser",
+  "thinking_effort": "max",
+  "rules_followed": true
+}
